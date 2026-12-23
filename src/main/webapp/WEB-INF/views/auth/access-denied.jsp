@@ -1,0 +1,2 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/header.jsp" %><main class="page-wrap text-center py-5"><div class="display-1">🔒</div><h1 class="page-title">Accès refusé</h1><p class="muted">Votre compte ne possède pas le rôle nécessaire pour consulter cette page.</p><a class="btn btn-primary" href="${pageContext.request.contextPath}/dashboard">Retour à mon espace</a></main><%@ include file="/WEB-INF/views/includes/footer.jsp" %>

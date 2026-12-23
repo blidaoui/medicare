@@ -1,0 +1,6 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ include file="/WEB-INF/views/includes/header.jsp" %>
+<div class="auth-shell"><div class="auth-card"><div class="auth-logo">✚</div><span class="eyebrow">Bienvenue sur MediCare</span><h2 class="page-title mt-2">Connexion</h2><p class="muted mb-4">Connectez-vous à votre espace sécurisé.</p>
+<c:if test="${param.error != null}"><div class="alert alert-danger">E-mail ou mot de passe incorrect.</div></c:if><c:if test="${param.logout != null}"><div class="alert alert-success">Vous êtes déconnecté.</div></c:if>
+<form method="post" action="${pageContext.request.contextPath}/login"><input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"><div class="mb-3"><label class="form-label fw-semibold">Adresse e-mail</label><input class="form-control" type="email" name="email" required autofocus placeholder="nom@exemple.com"></div><div class="mb-4"><label class="form-label fw-semibold">Mot de passe</label><input class="form-control" type="password" name="password" required placeholder="Votre mot de passe"></div><button class="btn btn-primary w-100 btn-lg" type="submit">Se connecter</button></form><p class="text-center muted mt-4 mb-0">Pas encore de compte ? <a href="${pageContext.request.contextPath}/register">Créer un compte patient</a></p></div></div>
+<%@ include file="/WEB-INF/views/includes/footer.jsp" %>
