@@ -30,5 +30,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: kubectl apply -f k8s/mysql.yaml
+      - run: kubectl apply -f k8s/kafka.yaml
       - run: sed "s|APP_IMAGE|${{ needs.build.outputs.image }}|" k8s/app.yaml | kubectl apply -f -
       - run: kubectl rollout status deployment/springmvc-app --timeout=180s
