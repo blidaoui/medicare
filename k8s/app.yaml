@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springmvc-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: springmvc-app
+  template:
+    metadata:
+      labels:
+        app: springmvc-app
+    spec:
+      initContainers:
+        - name: wait-for-mysql
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z mysql 3306; do sleep 2; done"]
+      containers:
+        - name: app
+          image: APP_IMAGE
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:mysql://mysql:3306/dbprojetmvc?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+            - name: SPRING_DATASOURCE_USERNAME
+              value: medicare_user
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: password
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: springmvc-app
+spec:
+  type: NodePort
+  sessionAffinity: ClientIP
+  selector:
+    app: springmvc-app
+  ports:
+    - port: 80
+      targetPort: 8080
